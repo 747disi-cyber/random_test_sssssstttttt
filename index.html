@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обратный отсчёт</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: #ffffff;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 30px;
+      color: #d1d8e0;
+    }
+
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .time-box {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 20px 15px;
+      border-radius: 12px;
+      min-width: 90px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .time-box p {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #a5b1c2;
+    }
+
+    .message {
+      display: none;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #2ecc71;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 30px 20px;
+      }
+      .timer {
+        gap: 8px;
+      }
+      .time-box {
+        min-width: 65px;
+        padding: 15px 8px;
+      }
+      .time-box span {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div id="countdown-wrapper">
+      <h1>До открытия осталось:</h1>
+      <div class="timer">
+        <div class="time-box">
+          <span id="days">00</span>
+          <p>Дней</p>
+        </div>
+        <div class="time-box">
+          <span id="hours">00</span>
+          <p>Часов</p>
+        </div>
+        <div class="time-box">
+          <span id="minutes">00</span>
+          <p>Минут</p>
+        </div>
+        <div class="time-box">
+          <span id="seconds">00</span>
+          <p>Секунд</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="final-message" class="message">
+      Доска открыта.
+    </div>
+  </div>
+
+  <script>
+    // Целевая дата: 13 декабря 2026, 15:00 по Москве (UTC+3)
+    const targetDate = new Date("2026-12-13T15:00:00+03:00").getTime();
+
+    const countdownWrapper = document.getElementById("countdown-wrapper");
+    const finalMessage = document.getElementById("final-message");
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      // Если время вышло
+      if (distance <= 0) {
+        clearInterval(timerInterval);
+        countdownWrapper.style.display = "none";
+        finalMessage.style.display = "block";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      daysEl.textContent = String(days).padStart(2, "0");
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minutesEl.textContent = String(minutes).padStart(2, "0");
+      secondsEl.textContent = String(seconds).padStart(2, "0");
+    }
+
+    // Запускаем сразу, чтобы не ждать 1 секунду при загрузке страницы
+    updateTimer();
+    const timerInterval = setInterval(updateTimer, 1000);
+  </script>
+
+</body>
+</html>
